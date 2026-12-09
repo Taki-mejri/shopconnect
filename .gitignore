@@ -1,0 +1,13 @@
+# Java / Maven
+target/
+*.class
+*.log
+HELP.md
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Secrets
+.env
