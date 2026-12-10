@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: commande-service
+  config:
+    # Port, base de données, Keycloak, RabbitMQ : config-server → commande-service.yml
+    import: configserver:${CONFIG_SERVER_URL:http://localhost:8888}
+  cloud:
+    config:
+      fail-fast: true
+      retry:
+        max-attempts: 10
+        initial-interval: 2000
+        # Spring Retry exige max-interval > initial-interval (sinon le service plante)
+        max-interval: 10000
+        multiplier: 1.5
